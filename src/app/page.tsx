@@ -113,17 +113,30 @@ export default function Home() {
         <div className="space-y-8">
           <section className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
             <h2 className="text-xl font-bold mb-4 flex items-center">
-              <span className="mr-2">📈</span> Dina Stats
+              <span className="mr-2">📈</span> Strokes Gained
             </h2>
-            <div className="space-y-3">
-              <div className="flex justify-between items-center">
-                <span className="text-gray-600">Handicap</span>
-                <span className="font-bold">{stats.handicap}</span>
-              </div>
-              <div className="w-full bg-gray-100 rounded-full h-2">
-                <div className="bg-green-500 h-2 rounded-full" style={{ width: '60%' }}></div>
-              </div>
-              <div className="text-xs text-gray-500 text-right font-medium">Strokes Gained Trend: +0.4</div>
+            <div className="space-y-4">
+              {[
+                { label: 'Off the Tee', value: stats.averageStrokesGainedOffTheTee, color: 'bg-blue-500' },
+                { label: 'Approach', value: stats.averageStrokesGainedApproach, color: 'bg-green-500' },
+                { label: 'Around Green', value: stats.averageStrokesGainedAroundTheGreen, color: 'bg-yellow-500' },
+                { label: 'Putting', value: stats.averageStrokesGainedPutting, color: 'bg-red-500' },
+              ].map((sg) => (
+                <div key={sg.label}>
+                  <div className="flex justify-between text-sm mb-1">
+                    <span className="text-gray-600">{sg.label}</span>
+                    <span className={`font-bold ${sg.value >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                      {sg.value > 0 ? '+' : ''}{sg.value.toFixed(2)}
+                    </span>
+                  </div>
+                  <div className="w-full bg-gray-100 rounded-full h-1.5">
+                    <div
+                      className={`${sg.color} h-1.5 rounded-full`}
+                      style={{ width: `${Math.min(100, Math.max(0, (sg.value + 2) * 25))}%` }}
+                    ></div>
+                  </div>
+                </div>
+              ))}
             </div>
           </section>
 

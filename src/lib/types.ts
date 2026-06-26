@@ -24,6 +24,11 @@ export type LieType =
   | 'Penalty'
   | 'Out';
 
+export interface Coordinates {
+  lat: number;
+  lng: number;
+}
+
 export interface Shot {
   id: string;
   clubId: string;
@@ -33,6 +38,9 @@ export interface Shot {
   remainingDistance: number; // distance to hole after shot
   isGoalReached: boolean;
   strokesGained?: number;
+  startCoords?: Coordinates;
+  endCoords?: Coordinates;
+  targetCoords?: Coordinates; // Where the player aimed
 }
 
 export interface Hole {
@@ -42,6 +50,8 @@ export interface Hole {
   handicap: number;
   shots: Shot[];
   score: number;
+  greenCoords?: Coordinates;
+  teeCoords?: Coordinates;
 }
 
 export interface Round {

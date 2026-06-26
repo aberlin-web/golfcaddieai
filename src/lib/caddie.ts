@@ -38,6 +38,20 @@ export function getCaddieAdvice(holeDistance: number, par: number, stats: Player
   return advice;
 }
 
+export function learnFromShot(shot: Shot, stats: PlayerStats): PlayerStats {
+  // Mock learning logic: if a shot is good, slightly improve stats
+  // In a real app, this would be a complex model update
+  const updatedStats = { ...stats };
+  if (shot.strokesGained && shot.strokesGained > 0) {
+    const category = categorizeShot(shot.startLie, shot.distance);
+    if (category === 'Off the Tee') updatedStats.averageStrokesGainedOffTheTee += 0.01;
+    if (category === 'Approach') updatedStats.averageStrokesGainedApproach += 0.01;
+    if (category === 'Around the Green') updatedStats.averageStrokesGainedAroundTheGreen += 0.01;
+    if (category === 'Putting') updatedStats.averageStrokesGainedPutting += 0.01;
+  }
+  return updatedStats;
+}
+
 export function generateTrainingTips(stats: PlayerStats): string[] {
   const tips: string[] = [];
 
